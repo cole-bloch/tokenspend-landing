@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenSpend — AI Spend Intelligence for Enterprises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.5);
+      --accent-start: #a855f7;
+      --accent-end: #3b82f6;
+      --gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--gradient);
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gradient);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 44px;
+      line-height: 1.65;
+    }
+
+    /* ── FORM ── */
+    #early-access {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .form-input {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-input::placeholder {
+      color: var(--muted);
+    }
+
+    .form-input:focus {
+      border-color: rgba(168, 85, 247, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .form-btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--gradient);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+      letter-spacing: 0.1px;
+    }
+
+    .form-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .form-btn:active {
+      transform: translateY(0);
+    }
+
+    .form-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.1px;
+    }
+
+    .form-note span {
+      padding: 0 6px;
+      opacity: 0.4;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 80px 24px;
+    }
+
+    .section-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-start);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 48px;
+    }
+
+    /* ── INTEGRATIONS ── */
+    .integrations {
+      border-top: 1px solid var(--border);
+    }
+
+    .integrations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .integration-card {
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .integration-card:hover {
+      border-color: rgba(168, 85, 247, 0.3);
+      background: rgba(168, 85, 247, 0.06);
+    }
+
+    .integration-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .integration-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .integration-tag.coming-soon {
+      color: var(--accent-start);
+      opacity: 0.8;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      border-top: 1px solid var(--border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .feature-heading {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+
+    .feature-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .hero {
+        padding: 64px 20px 56px;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .form-btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .integrations-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+
+      footer {
+        padding: 24px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .integrations-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">TokenSpend</span>
+    <a href="#early-access" class="nav-cta">Request Early Access</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now in private beta
+    </div>
+
+    <h1>Every AI dollar your team spends,<br><span class="gradient-text">in one place.</span></h1>
+
+    <p class="hero-sub">
+      TokenSpend tracks token usage and cost across every AI tool your team uses — by team, by person, by model, over time.
+    </p>
+
+    <form id="early-access" action="https://formspree.io/f/REPLACE_WITH_ID" method="POST">
+      <div class="form-row">
+        <input
+          class="form-input"
+          type="email"
+          name="email"
+          placeholder="Enter your work email"
+          required
+          autocomplete="email"
+        />
+        <button class="form-btn" type="submit">Request Early Access</button>
+      </div>
+      <p class="form-note">
+        Free during beta<span>·</span>No credit card required<span>·</span>Enterprise-ready
+      </p>
+    </form>
+  </div>
+
+  <!-- INTEGRATIONS -->
+  <section class="integrations">
+    <div class="section-inner">
+      <p class="section-label">Integrations</p>
+      <h2 class="section-title">Every tool your team uses</h2>
+      <div class="integrations-grid">
+
+        <div class="integration-card">
+          <span class="integration-name">Anthropic Claude</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">OpenAI API</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">GitHub Copilot</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">Figma AI</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">Adobe Firefly</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">Bynder DAM AI</span>
+          <span class="integration-tag">Usage + cost tracking</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">Salesforce Einstein</span>
+          <span class="integration-tag coming-soon">Coming soon</span>
+        </div>
+
+        <div class="integration-card">
+          <span class="integration-name">ServiceNow Now Assist</span>
+          <span class="integration-tag coming-soon">Coming soon</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="section-inner">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Full visibility into AI spending</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">🏢</div>
+          <h3 class="feature-heading">By team</h3>
+          <p class="feature-body">See which teams are spending the most across every AI tool in your stack. Allocate budgets and hold teams accountable.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👤</div>
+          <h3 class="feature-heading">By person</h3>
+          <p class="feature-body">Drill down to individual usage. Understand who is driving costs and where high-value AI usage is happening.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3 class="feature-heading">Over time</h3>
+          <p class="feature-body">Spot trends and anomalies before they become problems. Get alerts when spend spikes so nothing catches you off guard.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">TokenSpend · AI spend intelligence for enterprises</span>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#early-access">Request Access</a>
+    </div>
+  </footer>
+
+</body>
+</html>
